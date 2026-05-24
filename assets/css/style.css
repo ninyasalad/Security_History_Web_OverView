@@ -1,0 +1,205 @@
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&display=swap');
+
+:root {
+    --bg: #050608;
+    --bg-alt: #0a0c10;
+    --surface: #0a0f12;
+    --surface-2: #111a1f;
+    --accent-1: #00ff41; /* 終端機綠 */
+    --accent-2: #008f11;
+    --accent-3: #00ff41;
+    --text-primary: #e0f2e9;
+    --text-muted: #4a7c59;
+    --grid-size: 360px;
+    --font-mono: 'Courier New', Courier, monospace;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    width: 100%;
+    overflow-x: hidden;
+}
+
+body {
+    margin: 0;
+    font-family: var(--font-mono);
+    background: var(--bg);
+    color: var(--text-primary);
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+/* 復古 CRT 螢幕掃描線特效 */
+body::after {
+    content: "";
+    position: fixed;
+    top: 0; 
+    left: 0; 
+    width: 100vw; 
+    height: 100vh;
+    background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.25) 50%), 
+                linear-gradient(90deg, rgba(255, 0, 0, 0.06), rgba(0, 255, 0, 0.02), rgba(0, 0, 255, 0.06));
+    background-size: 100% 4px, 3px 100%;
+    z-index: 9999;
+    pointer-events: none;
+}
+
+body.is-loading, html.is-loading {
+    overflow: hidden;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+}
+html.is-loading::-webkit-scrollbar, body.is-loading::-webkit-scrollbar {
+    display: none;
+}
+
+/* --- 元件基礎設定 (沿用原版結構，調整配色) --- */
+.page-loader {
+    position: fixed; inset: 0; z-index: 5000;
+    background: var(--bg);
+    display: grid; place-items: center; overflow: hidden;
+}
+.page-loader__hud {
+    position: relative; z-index: 1; width: min(460px, 82vw);
+    display: flex; flex-direction: column; gap: 0.8rem; align-items: center;
+}
+.page-loader__label { font-size: 0.78rem; letter-spacing: 0.24em; color: var(--accent-1); }
+.page-loader__bar { width: 100%; height: 7px; border-radius: 999px; background: rgba(0, 255, 65, 0.14); border: 1px solid rgba(0, 255, 65, 0.3); overflow: hidden; }
+.page-loader__bar span { display: block; width: 0%; height: 100%; background: var(--accent-1); box-shadow: 0 0 16px var(--accent-1); transition: width 120ms linear; }
+.page-loader__percent { font-size: 1rem; color: var(--accent-1); }
+
+main { position: relative; width: min(1200px, 92vw); margin: 0 auto; padding-bottom: 6rem; }
+.section { padding: 4rem 0; }
+
+.hero { position: relative; min-height: 95vh; padding: 6rem 0 4rem; display: grid; align-items: center; gap: 3rem; }
+.hero__headline { font-size: clamp(2.5rem, 6vw, 4.5rem); line-height: 1.05; margin: 0 0 1.5rem; }
+.hero__headline span { color: var(--accent-1); text-shadow: 0 0 18px rgba(0, 255, 65, 0.4); }
+.hero__text { font-size: 1.1rem; line-height: 1.6; color: var(--text-muted); }
+
+/* --- 按鈕設定 --- */
+.button {
+    border: none; padding: 0.85rem 1.8rem; border-radius: 4px; font-weight: 600; font-size: 1rem;
+    cursor: pointer; position: relative; font-family: var(--font-mono); transition: all 200ms ease;
+}
+.button--primary { background: var(--accent-1); color: var(--bg); box-shadow: 0 0 20px rgba(0, 255, 65, 0.3); }
+.button--primary:hover { background: #fff; box-shadow: 0 0 30px rgba(0, 255, 65, 0.6); }
+.button--outline { background: transparent; color: var(--accent-1); border: 1px dashed var(--accent-1); }
+.button--outline:hover { background: rgba(0, 255, 65, 0.1); }
+.button--mini { font-size: 0.85rem; padding: 0.55rem 1.2rem; }
+
+/* --- 終端機時間軸模組 --- */
+.terminal-window {
+    background: rgba(5, 6, 8, 0.85);
+    border: 1px solid var(--accent-2);
+    border-radius: 8px;
+    box-shadow: 0 0 20px rgba(0, 255, 65, 0.15), inset 0 0 15px rgba(0, 255, 65, 0.05);
+    overflow: hidden;
+    margin: 2rem 0;
+}
+.terminal-header {
+    background: var(--surface-2);
+    padding: 0.5rem 1rem;
+    display: flex; align-items: center; gap: 8px;
+    border-bottom: 1px solid var(--accent-2);
+}
+.terminal-btn { width: 12px; height: 12px; border-radius: 50%; }
+.terminal-btn.close { background: #ff5f56;}
+.terminal-btn.min { background: #ffbd2e; }
+.terminal-btn.max { background: #27c93f; }
+.terminal-title { color: var(--text-muted); font-size: 0.85rem; margin-left: 1rem; }
+.terminal-body { padding: 2rem; }
+.terminal-prompt { color: var(--accent-1); margin-bottom: 2rem; }
+
+.timeline-horizontal-container {
+    width: 100%; overflow-x: auto; padding: 2rem 0; scrollbar-width: none;
+}
+.timeline-horizontal-container::-webkit-scrollbar { display: none; }
+.timeline-track {
+    display: flex; align-items: center; justify-content: space-between;
+    min-width: 800px; position: relative;
+}
+.timeline-track::before {
+    content: ''; position: absolute; top: 50%; left: 0; right: 0;
+    height: 2px; background: var(--accent-2); transform: translateY(-50%); z-index: 0;
+}
+.timeline-node {
+    position: relative; z-index: 1; background: var(--bg);
+    border: 2px solid var(--accent-2); color: var(--text-muted);
+    padding: 0.5rem 1rem; border-radius: 999px; cursor: pointer;
+    transition: all 0.3s ease; font-weight: bold; font-family: var(--font-mono);
+}
+.timeline-node:hover {
+    border-color: var(--accent-1); color: var(--accent-1);
+    box-shadow: 0 0 15px var(--accent-1); transform: translateY(-5px);
+}
+.timeline-node.is-active {
+    background: var(--accent-1); color: var(--bg); box-shadow: 0 0 20px var(--accent-1);
+}
+
+.event-display {
+    margin-top: 3rem; padding: 1.5rem; border-left: 4px solid var(--accent-1);
+    background: rgba(0, 255, 65, 0.05); min-height: 150px;
+    transition: opacity 0.4s ease;
+}
+.event-display.fade-out { opacity: 0; }
+.event-display h3 { margin-top: 0; color: var(--accent-1); font-size: 1.5rem; }
+.event-display p { line-height: 1.6; }
+
+/* --- 其他通用模組 --- */
+.hero-stat {
+    position: relative; padding: 1.6rem; border-radius: 8px;
+    background: rgba(0, 255, 65, 0.05); border: 1px solid var(--accent-2);
+}
+.hero-stat__chip { border: 1px solid var(--accent-1); color: var(--accent-1); padding: 0.25rem 0.75rem; border-radius: 4px; font-size: 0.75rem; }
+.hero-stat__value { font-size: 2.5rem; color: var(--accent-1); margin: 0.5rem 0; }
+.hero-stat__label { color: var(--text-muted); }
+
+.split-layout { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 2.5rem; }
+.fused-card {
+    padding: 2.4rem; border-radius: 8px; background: rgba(0, 255, 65, 0.02);
+    border: 1px solid var(--accent-2); transition: all 320ms ease;
+}
+.fused-card:hover { border-color: var(--accent-1); box-shadow: 0 0 25px rgba(0, 255, 65, 0.2); transform: translateY(-10px); }
+.fused-card__index { color: var(--text-muted); border-bottom: 1px solid var(--accent-2); }
+.fused-card__title { color: var(--accent-1); }
+
+.marquee {
+    overflow: hidden; border: 1px solid var(--accent-2); margin: 4rem 0;
+    background: rgba(0, 255, 65, 0.05);
+}
+.marquee-track {
+    display: flex; gap: 4rem; padding: 1rem 2rem; width: max-content;
+    white-space: nowrap; animation: marquee 20s linear infinite; color: var(--accent-1);
+}
+@keyframes marquee { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
+
+[data-reveal] { transform: translateY(30px); opacity: 0; transition: all 800ms ease; }
+[data-reveal].is-visible { transform: translateY(0); opacity: 1; }
+
+.footer { padding: 2rem 0; text-align: center; color: var(--text-muted); border-top: 1px dashed var(--accent-2); }
+/* --- 放大並加亮側邊導覽列 (SYSTEM, TIMELINE 等文字) --- */
+
+/* 修改文字與整體大小 */
+.progress-nav__item {
+    color: #ffffff !important;   /* 強制換成純白色 */
+    font-size: 1.1rem !important; /* 字體放大 (原本只有 0.75rem) */
+    font-weight: bold;           /* 字體加粗 */
+    letter-spacing: 0.1em;       /* 增加一點字距讓它更好看 */
+}
+
+/* 滑鼠移過去，或是目前所在的區塊時的顏色 (保留駭客綠的高亮) */
+.progress-nav__item:hover,
+.progress-nav__item.is-active {
+    color: var(--accent-1) !important; 
+    text-shadow: 0 0 10px rgba(0, 255, 65, 0.5); /* 加上發光效果 */
+}
+
+/* 將文字旁邊的小圓點也同步放大並改成白色 */
+.progress-nav__dot {
+    width: 14px !important;       /* 原本是 10px */
+    height: 14px !important;
+    border: 2px solid #ffffff !important; /* 加粗白色邊框 */
+}

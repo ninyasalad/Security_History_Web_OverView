@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>資安歷史回顧 | 動畫系期末專題</title>
+    <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+    <div class="page-loader" data-page-loader aria-live="polite" aria-label="頁面載入中">
+        <div class="page-loader__particles" data-loader-particles></div>
+        <div class="page-loader__hud">
+            <p class="page-loader__label">SYSTEM BOOT SEQUENCE INITIALIZED</p>
+            <div class="page-loader__bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+                <span data-loader-progress></span>
+            </div>
+            <strong class="page-loader__percent" data-loader-percent>0%</strong>
+        </div>
+    </div>
+
+    <aside class="progress-nav" aria-label="頁面進度">
+        <nav>
+            <a href="#hero" class="progress-nav__item is-active" data-section-link="hero">
+                <span class="progress-nav__dot"></span>
+                <span class="progress-nav__label">SYSTEM</span>
+            </a>
+            <a href="#cyber-history" class="progress-nav__item" data-section-link="cyber-history">
+                <span class="progress-nav__dot"></span>
+                <span class="progress-nav__label">TIMELINE</span>
+            </a>
+            <a href="#features" class="progress-nav__item" data-section-link="features">
+                <span class="progress-nav__dot"></span>
+                <span class="progress-nav__label">MODULES</span>
+            </a>
+            <a href="#components" class="progress-nav__item" data-section-link="components">
+                <span class="progress-nav__dot"></span>
+                <span class="progress-nav__label">UI_KIT</span>
+            </a>
+        </nav>
+    </aside>
+    <main>
+        <section id="hero" class="hero section" data-reveal data-section="hero">
+            <div>
+                <p class="hero__eyebrow">FINAL PROJECT // WEB ANIMATION</p>
+                <h1 class="hero__headline">回顧 <span>資安歷史</span> 的重大演進</h1>
+                <p class="hero__text">以復古終端機與掃描線視覺，結合水平互動時間軸，展示資訊安全領域的重大威脅與防禦發展。</p>
+                <div class="hero__actions">
+                    <a href="#cyber-history" class="button button--primary">啟動時間軸模組</a>
+                </div>
+            </div>
+            <div>
+                <div class="hero__stats">
+                    <article class="hero-stat" style="--accent: var(--accent-1); --progress: 100%;">
+                        <header class="hero-stat__header">
+                            <span class="hero-stat__chip">STATUS</span>
+                            <span class="hero-stat__spark" aria-hidden="true"></span>
+                        </header>
+                        <p class="hero-stat__value">SECURE</p>
+                        <p class="hero-stat__label">系統連線狀態</p>
+                        <div class="hero-stat__meter" role="presentation">
+                            <span></span>
+                        </div>
+                        <small>互動模組已加載完畢</small>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <section id="cyber-history" class="section" data-reveal data-section="cyber-history">
+            <div class="terminal-window">
+                <div class="terminal-header">
+                    <span class="terminal-btn close"></span>
+                    <span class="terminal-btn min"></span>
+                    <span class="terminal-btn max"></span>
+                    <span class="terminal-title">root@system:~/history/cyber_sec_events.sh</span>
+                </div>
+                
+                <div class="terminal-body">
+                    <p class="terminal-prompt">> INITIALIZING TIMELINE MODULE...</p>
+                    
+                    <div class="timeline-horizontal-container">
+                        <div class="timeline-track" id="timeline-track">
+                            </div>
+                    </div>
+
+                    <div class="event-display" id="event-display">
+                        <div class="event-display__glitch-box">
+                            <h3 id="event-title" class="typing-text">> AWAITING_INPUT</h3>
+                            <p id="event-desc">請點擊上方年份，讀取重大資安事故歷史檔案。</p>
+                            <a href="#" id="event-link" class="button button--outline button--mini" target="_blank" style="display: none; margin-top: 1rem;">
+                                [ ACCESS_WIKIPEDIA ]
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="features" class="section" data-reveal data-section="features">
+            <div class="split-layout">
+                <article class="fused-card" data-tone="cyan">
+                    <div class="fused-card__meta">
+                        <span class="fused-card__index">01</span>
+                        <span class="fused-card__ping" aria-hidden="true"></span>
+                    </div>
+                    <span class="fused-card__badge">
+                        <span>🔅</span>
+                        核心技術
+                    </span>
+                    <h3 class="fused-card__title">JS 事件驅動</h3>
+                    <p class="fused-card__text">使用 JavaScript 監聽點擊事件，動態置換 DOM 內容與控制過渡動畫，符合期末技術要求。</p>
+                </article>
+                <article class="fused-card" data-tone="magenta">
+                    <div class="fused-card__meta">
+                        <span class="fused-card__index">02</span>
+                        <span class="fused-card__ping" aria-hidden="true"></span>
+                    </div>
+                    <span class="fused-card__badge">
+                        <span>🌀</span>
+                        視覺風格
+                    </span>
+                    <h3 class="fused-card__title">Retro Terminal</h3>
+                    <p class="fused-card__text">引入等寬字體與 CSS 全局掃描線遮罩，打造沉浸式的駭客終端機視覺體驗。</p>
+                </article>
+            </div>
+        </section>
+
+        <section class="marquee" data-reveal>
+            <div class="marquee-track">
+                <span>>_ CYBERSECURITY TIMELINE</span>
+                <span>>_ RETRO TERMINAL</span>
+                <span>>_ DATA BREACHES</span>
+                <span>>_ PENETRATION TESTING</span>
+            </div>
+        </section>
+
+        <footer class="footer" data-reveal>
+            <span>© 2026 Cyber History Project</span>
+        </footer>
+    </main>
+
+    <script src="assets/js/script.js"></script>
+</body>
+</html>
